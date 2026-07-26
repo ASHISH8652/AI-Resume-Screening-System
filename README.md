@@ -2,41 +2,59 @@
 
 # 📄 AI Resume Screening System
 
-### AI-powered resume screening with ATS match analysis, career recommendations, and an AI resume coach
+<h3>Upload a resume. Get an ATS score, a career path, and a coach — instantly.</h3>
 
+<p>An AI-powered resume screening tool that classifies a resume's job category,<br/>scores it against a job description, flags missing skills, and generates a full<br/>career recommendation report — all through a live Streamlit dashboard.</p>
+
+<br/>
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://ai-resume-screening-system-s6njh5atpsl8vttspbq2w4.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-ML-F7931E?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Tests](https://img.shields.io/badge/tests-47%20passing-brightgreen)](tests/)
 
-**[Live Demo](#-deploy-on-streamlit-cloud) · [Features](#-features) · [Quick Start](#-quick-start) · [Architecture](#-how-it-works)**
+<br/>
+
+**[🚀 Live Demo](https://ai-resume-screening-system-s6njh5atpsl8vttspbq2w4.streamlit.app/)** &nbsp;·&nbsp; **[Quick Start](#-quick-start)** &nbsp;·&nbsp; **[Features](#-features)** &nbsp;·&nbsp; **[How It Works](#️-how-it-works)**
 
 </div>
 
 ---
 
-Upload a resume (PDF) and a job description, and this app predicts the resume's
-job category, scores it against the job description, flags missing skills, and
-generates a full career recommendation report — all through a live Streamlit
-dashboard.
+## What is this?
 
-Built as an AI/ML internship project.
+| | |
+|---|---|
+| **Classify** | Predicts the resume's job category across **25 categories**, with a confidence score |
+| **Score** | An ATS match score against a job description, broken into four weighted components |
+| **Coach** | Flags missing skills and gives prioritized, actionable recommendations |
+| **Guide** | A full career path report — roles, certifications, hiring companies, salary range, and a learning roadmap |
 
-**Author:** Ashish Kumar Prusty
+No account needed. Runs entirely on a rule-based + classical ML pipeline — no external API keys required.
+
+---
+
+## Preview
+
+<!-- Add a screenshot of the live dashboard here -->
+<!-- ![AI Resume Screening System Preview](preview.png) -->
+
+**[→ Try it live](https://ai-resume-screening-system-s6njh5atpsl8vttspbq2w4.streamlit.app/)** — click **"🎯 Try Sample Data"** on the app for an instant demo, no upload needed.
 
 ---
 
 ## ✨ Features
 
-| | |
+| Feature | Detail |
 |---|---|
-| 🎯 **Resume Classification** | Predicts job category across **25 categories** (Data Science, Java Developer, DevOps Engineer, HR, Civil Engineer, and more) using TF-IDF + Logistic Regression, with a confidence score |
-| 📊 **ATS Scoring** | A weighted score from four components: skill match, keyword similarity (cosine similarity in TF-IDF space), resume section completeness, and resume length |
-| 🔍 **Skill Gap Analysis** | Detects skills present in the resume and compares them against both the job description and the predicted career path |
-| 🤖 **AI Resume Coach** | Prioritized, actionable recommendations (🔴 High / 🟡 Medium / 🟢 Low) based on what's actually missing |
+| 🎯 **Resume Classification** | 25 job categories (Data Science, Java Developer, DevOps Engineer, HR, Civil Engineer, and more) via TF-IDF + Logistic Regression |
+| 📊 **ATS Scoring** | Weighted score: skill match, keyword similarity (TF-IDF cosine similarity), resume section completeness, resume length |
+| 🔍 **Skill Gap Analysis** | Detects skills in the resume and compares them against both the job description and the predicted career path |
+| 🤖 **AI Resume Coach** | Prioritized recommendations — 🔴 High / 🟡 Medium / 🟢 Low — based on what's actually missing |
 | 🚀 **Career Recommendation Engine** | Recommended roles, certifications, hiring companies, salary range, learning platforms, and a roadmap — for all 25 categories |
 | 📄 **PDF + JSON Export** | A professional PDF report and a JSON export of recommendations, generated in-memory |
+| 🔧 **Self-Healing Model Check** | Detects a scikit-learn version mismatch on startup and offers a one-click retrain — no command line needed |
 
 ---
 
@@ -78,57 +96,69 @@ Built as an AI/ML internship project.
 
 ## 🚀 Quick Start
 
+### Prerequisites
+
+- Python 3.9+
+- pip
+
+### 1 — Clone
+
 ```bash
-# 1. Clone the repo
 git clone https://github.com/ASHISH8652/AI-Resume-Screening-System.git
 cd AI-Resume-Screening-System
+```
 
-# 2. Create and activate a virtual environment
+### 2 — Install & train
+
+```bash
 python -m venv .venv
 .venv\Scripts\activate        # Windows
 source .venv/bin/activate     # macOS/Linux
 
-# 3. Install dependencies
 pip install -r requirements.txt
+python train_model.py         # writes classifier.pkl and tfidf.pkl
+```
 
-# 4. Train the model (writes classifier.pkl and tfidf.pkl)
-python train_model.py
+### 3 — Run
 
-# 5. Run the app
+```bash
 streamlit run app.py
 ```
 
-The first run automatically downloads a few small NLTK corpora (stopwords,
-wordnet) if they aren't already cached — no manual setup needed.
-
-Once the app is running, click **"🎯 Try Sample Data"** to see a full analysis
-immediately, without needing your own resume file.
+NLTK corpora (stopwords, wordnet) download automatically on first run — no
+manual setup needed. Click **"🎯 Try Sample Data"** in the app for an instant
+end-to-end demo.
 
 ---
 
-## ☁️ Deploy on Streamlit Cloud
+## ☁️ Live Demo & Deployment
 
-1. Push this repo to GitHub (already done ✅).
+**[ai-resume-screening-system-s6njh5atpsl8vttspbq2w4.streamlit.app](https://ai-resume-screening-system-s6njh5atpsl8vttspbq2w4.streamlit.app/)**
+
+> **Note:** Streamlit Community Cloud's free tier puts apps to sleep after a
+> period of inactivity. If you see a "Zzz — this app has gone to sleep"
+> screen, just click **"Yes, get this app back up!"** — it wakes up in
+> under a minute.
+
+Deployed on **Streamlit Community Cloud**. To deploy your own fork:
+
+1. Push this repo to GitHub.
 2. Go to **[share.streamlit.io](https://share.streamlit.io)** → **New app**.
-3. Select this repository and branch, set **Main file path** to `app.py`.
+3. Select the repo/branch, set **Main file path** to `app.py`.
 4. Click **Deploy**.
 
-That's it — `requirements.txt` is auto-detected, NLTK data downloads itself on
-first run, and if the shipped `classifier.pkl` ever mismatches the scikit-learn
-version Streamlit Cloud installs, the app shows a **"🔧 Train Model Now"**
-button that fixes it in one click (see [Troubleshooting](#-troubleshooting)).
+`requirements.txt` is auto-detected, and NLTK data downloads itself on first
+run. If the shipped `classifier.pkl` ever mismatches the scikit-learn version
+Streamlit Cloud installs, the app shows a **"🔧 Train Model Now"** button that
+fixes it in one click — see [Troubleshooting](#️-troubleshooting).
 
 ---
 
 ## 📂 Project Structure
 
 This project is intentionally **flat** — every file lives directly at the
-repository root, with no `src/`, `data/`, or `models/` subfolders.
-
-> **Why flat?** GitHub's web "Add files via upload" interface doesn't preserve
-> folder nesting when you drag in individual files — it silently flattens
-> everything. Rather than fight that, the project is *designed* to be flat, so
-> uploading files one at a time can never break an import path again.
+repository root, with no `src/`, `data/`, or `models/` subfolders, since
+GitHub's web upload interface doesn't preserve folder nesting.
 
 ```
 AI-Resume-Screening-System/
@@ -178,10 +208,9 @@ Trained on `UpdatedResumeDataSet.csv` — 962 resumes across 25 job categories.
 | Training samples | 962 |
 
 Reported on a stratified 80/20 split; the model that actually ships is refit
-on 100% of the data afterward, since the dataset is small enough that every
-example is worth keeping. This dataset has very distinctive per-category
+on 100% of the data afterward. This dataset has very distinctive per-category
 vocabulary (e.g. "SAP ABAP" only appears in SAP Developer resumes), which is
-why accuracy is this high.
+part of why accuracy is this high.
 
 ---
 
@@ -199,28 +228,38 @@ the classifier.
 ## 🛠️ Troubleshooting
 
 **`ModuleNotFoundError: No module named 'src'`** — an old version of `app.py`
-expected a `src/` package. The current version is fully flat (no `src/`
-anywhere) — make sure every `.py` file listed in [Project Structure](#-project-structure)
-is uploaded directly to the repo root, not inside a subfolder.
+expected a `src/` package. The current version is fully flat — make sure every
+`.py` file in [Project Structure](#-project-structure) is uploaded directly to
+the repo root, not inside a subfolder.
 
 **`AttributeError: 'LogisticRegression' object has no attribute 'multi_class'`**
 (or similar errors from inside scikit-learn) — `classifier.pkl` was trained
 with a different scikit-learn version than the one installed here. Pickled
 scikit-learn models aren't reliably portable across versions. The app detects
-this automatically on startup and shows a **"🔧 Train Model Now"** button that
-retrains using whatever scikit-learn is installed — just click it. (Or
-manually: delete `classifier.pkl` and `tfidf.pkl`, then run `python train_model.py`.)
+this on startup and shows a **"🔧 Train Model Now"** button — just click it.
+(Or manually: delete `classifier.pkl` and `tfidf.pkl`, then run
+`python train_model.py`.)
 
 **NLTK `LookupError` on a fresh install** — shouldn't happen; `preprocessing.py`
-auto-downloads the corpora it needs on first import. If it does, run:
+auto-downloads what it needs on first import. If it does anyway:
 ```bash
 python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet'); nltk.download('omw-1.4')"
 ```
 
 ---
 
-## 🗺️ Roadmap (Post-Internship)
+## 🗺️ Roadmap
 
+- [x] Resume classification across 25 categories (TF-IDF + Logistic Regression)
+- [x] ATS scoring — skill match, keyword similarity, quality, length
+- [x] Skill gap analysis vs. job description and vs. career path
+- [x] AI Resume Coach with prioritized recommendations
+- [x] Career recommendation engine for all 25 categories
+- [x] PDF + JSON report export, generated in-memory
+- [x] Sample data demo mode
+- [x] Self-healing model check + one-click retrain
+- [x] 47 automated tests
+- [x] Deployed on Streamlit Community Cloud
 - [ ] Multi-resume ranking — upload several resumes against one JD, rank them
 - [ ] LLM-based resume rewrite suggestions
 - [ ] Interview question generator based on the resume + predicted role
@@ -230,8 +269,16 @@ python -c "import nltk; nltk.download('stopwords'); nltk.download('wordnet'); nl
 
 ## ⚙️ Tech Stack
 
-Python • Streamlit • scikit-learn (TF-IDF + Logistic Regression) • NLTK •
-pdfplumber • Plotly • ReportLab
+| Layer | Technology |
+|---|---|
+| App | Streamlit |
+| ML | scikit-learn (TF-IDF + Logistic Regression) |
+| NLP | NLTK |
+| PDF parsing | pdfplumber |
+| PDF report generation | ReportLab |
+| Charts | Plotly |
+| Testing | Pytest |
+| Deployment | Streamlit Community Cloud |
 
 ---
 
@@ -242,6 +289,14 @@ MIT — see [LICENSE](LICENSE).
 ---
 
 <div align="center">
+
+<br/>
+
+**[⭐ Star this repo](https://github.com/ASHISH8652/AI-Resume-Screening-System)** &nbsp;·&nbsp;
+**[🚀 Live Demo](https://ai-resume-screening-system-s6njh5atpsl8vttspbq2w4.streamlit.app/)** &nbsp;·&nbsp;
+**[🐛 Report a bug](https://github.com/ASHISH8652/AI-Resume-Screening-System/issues)**
+
+<br/>
 
 Built with ❤️ by **Ashish Kumar Prusty**
 
