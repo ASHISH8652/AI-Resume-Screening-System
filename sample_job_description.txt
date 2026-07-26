@@ -1,0 +1,10 @@
+Data Scientist
+
+We are looking for a Data Scientist to analyze large datasets, build predictive
+models, and communicate insights to stakeholders. You will design experiments,
+engineer features, train and evaluate machine learning models, and deploy them
+into production alongside engineering teams. Strong grounding in statistics and
+hands-on Python skills are essential.
+
+Required Skills: Python, Machine Learning, SQL, Pandas, NumPy, Scikit-learn,
+Statistics, Data Visualization

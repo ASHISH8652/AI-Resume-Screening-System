@@ -1,0 +1,1114 @@
+/* ==========================================================
+   AI Resume Screening System
+   Ultra Premium Dark Theme
+   Version : 3.0
+   Author  : Ashish Kumar Prusty
+========================================================== */
+
+
+/* ==========================================================
+   Google Fonts
+========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+
+/* ==========================================================
+   Root Variables
+========================================================== */
+
+:root {
+
+    --primary: #2563EB;
+    --primary-light: #3B82F6;
+    --secondary: #06B6D4;
+
+    --success: #22C55E;
+    --warning: #F59E0B;
+    --danger: #EF4444;
+
+    --dark: #08111F;
+    --dark-card: #111827;
+    --dark-light: #1F2937;
+
+    --text: #FFFFFF;
+    --text-light: #D1D5DB;
+
+    --border: rgba(255, 255, 255, .08);
+
+    --glass: rgba(255, 255, 255, .06);
+
+    --shadow: 0 12px 40px rgba(0, 0, 0, .35);
+
+    --radius: 22px;
+
+}
+
+
+/* ==========================================================
+   Global
+========================================================== */
+
+* {
+
+    margin: 0;
+
+    padding: 0;
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    font-family: 'Poppins', sans-serif;
+
+    background: var(--dark);
+
+    color: var(--text);
+
+}
+
+
+/* ==========================================================
+   Streamlit Main Background
+========================================================== */
+
+.stApp {
+
+    background:
+
+        radial-gradient(circle at top left,
+            #123C89 0%,
+            transparent 35%),
+
+        radial-gradient(circle at bottom right,
+            #0F62FE 0%,
+            transparent 30%),
+
+        linear-gradient(135deg,
+            #08111F,
+            #0E1627,
+            #08111F);
+
+    background-attachment: fixed;
+
+}
+
+
+/* ==========================================================
+   Hide Streamlit Branding
+========================================================== */
+
+#MainMenu {
+
+    visibility: hidden;
+
+}
+
+footer {
+
+    visibility: hidden;
+
+}
+
+header {
+
+    visibility: hidden;
+
+}
+
+
+/* ==========================================================
+   Scrollbar
+========================================================== */
+
+::-webkit-scrollbar {
+
+    width: 12px;
+
+}
+
+::-webkit-scrollbar-track {
+
+    background: #101827;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+    background: #2563EB;
+
+    border-radius: 30px;
+
+}
+
+::-webkit-scrollbar-thumb:hover {
+
+    background: #3B82F6;
+
+}
+
+
+/* ==========================================================
+   Typography
+========================================================== */
+
+h1 {
+
+    font-size: 40px;
+
+    font-weight: 800;
+
+}
+
+h2 {
+
+    font-size: 30px;
+
+    font-weight: 700;
+
+}
+
+h3 {
+
+    font-size: 24px;
+
+    font-weight: 600;
+
+}
+
+p {
+
+    color: var(--text-light);
+
+    line-height: 1.8;
+
+}
+
+
+/* ==========================================================
+   Glass Card
+========================================================== */
+
+.glass-card {
+
+    background: var(--glass);
+
+    -webkit-backdrop-filter: blur(18px);
+
+    backdrop-filter: blur(18px);
+
+    border: 1px solid var(--border);
+
+    border-radius: var(--radius);
+
+    padding: 24px;
+
+    box-shadow: var(--shadow);
+
+    transition: .35s;
+
+}
+
+.glass-card:hover {
+
+    transform: translateY(-6px);
+
+    border: 1px solid rgba(37, 99, 235, .45);
+
+}
+
+
+/* ==========================================================
+   Hero Section
+========================================================== */
+
+.hero {
+
+    position: relative;
+
+    overflow: hidden;
+
+    padding: 55px;
+
+    border-radius: 30px;
+
+    margin-bottom: 35px;
+
+    background:
+
+        linear-gradient(135deg,
+            rgba(37, 99, 235, .95),
+            rgba(6, 182, 212, .95));
+
+    box-shadow:
+
+        0 18px 45px rgba(37, 99, 235, .30);
+
+}
+
+.hero h1 {
+
+    color: white;
+
+    margin-bottom: 15px;
+
+}
+
+.hero p {
+
+    color: white;
+
+    font-size: 18px;
+
+    opacity: .95;
+
+}
+
+/* ==========================================================
+   Premium Metric Cards
+========================================================== */
+
+.metric-card {
+
+    position: relative;
+
+    overflow: hidden;
+
+    background: linear-gradient(145deg,
+            rgba(17, 24, 39, .96),
+            rgba(31, 41, 55, .94));
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 22px;
+
+    padding: 28px;
+
+    transition: .35s;
+
+    box-shadow:
+
+        0 15px 35px rgba(0, 0, 0, .35);
+
+}
+
+.metric-card:hover {
+
+    transform: translateY(-8px);
+
+    border-color: #3B82F6;
+
+    box-shadow:
+
+        0 20px 50px rgba(37, 99, 235, .35);
+
+}
+
+.metric-card::before {
+
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+
+    left: 0;
+
+    width: 100%;
+
+    height: 4px;
+
+    background: linear-gradient(90deg,
+
+            #06B6D4,
+
+            #2563EB,
+
+            #60A5FA);
+
+}
+
+
+/* ==========================================================
+   ATS Score
+========================================================== */
+
+.score {
+
+    font-size: 58px;
+
+    font-weight: 800;
+
+    color: #3B82F6;
+
+    text-shadow:
+
+        0 0 20px rgba(59, 130, 246, .45);
+
+}
+
+
+/* ==========================================================
+   Status Colors
+========================================================== */
+
+.good {
+
+    color: #22C55E;
+
+}
+
+.average {
+
+    color: #F59E0B;
+
+}
+
+.bad {
+
+    color: #EF4444;
+
+}
+
+
+/* ==========================================================
+   Buttons
+========================================================== */
+
+.stButton>button {
+
+    width: 100%;
+
+    border: none;
+
+    border-radius: 16px;
+
+    padding: 14px;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: .35s;
+
+    background:
+
+        linear-gradient(135deg,
+
+            #2563EB,
+
+            #3B82F6);
+
+    box-shadow:
+
+        0 10px 25px rgba(37, 99, 235, .35);
+
+}
+
+.stButton>button:hover {
+
+    transform: translateY(-3px);
+
+    background:
+
+        linear-gradient(135deg,
+
+            #3B82F6,
+
+            #60A5FA);
+
+    box-shadow:
+
+        0 15px 35px rgba(37, 99, 235, .55);
+
+}
+
+.stButton>button:active {
+
+    transform: scale(.98);
+
+}
+
+
+/* ==========================================================
+   Download Button
+========================================================== */
+
+.stDownloadButton>button {
+
+    width: 100%;
+
+    border-radius: 16px;
+
+    background:
+
+        linear-gradient(135deg,
+
+            #059669,
+
+            #10B981);
+
+    color: white;
+
+    font-weight: 600;
+
+    border: none;
+
+    padding: 14px;
+
+}
+
+.stDownloadButton>button:hover {
+
+    box-shadow:
+
+        0 14px 35px rgba(16, 185, 129, .35);
+
+}
+
+
+/* ==========================================================
+   File Uploader
+========================================================== */
+
+[data-testid="stFileUploader"] {
+
+    background: rgba(255, 255, 255, .05);
+
+    border: 2px dashed #2563EB;
+
+    border-radius: 22px;
+
+    padding: 25px;
+
+    transition: .35s;
+
+}
+
+[data-testid="stFileUploader"]:hover {
+
+    background: rgba(37, 99, 235, .08);
+
+    border-color: #60A5FA;
+
+}
+
+
+/* ==========================================================
+   Text Inputs
+========================================================== */
+
+.stTextInput input {
+
+    border-radius: 14px;
+
+    border: 1px solid rgba(255, 255, 255, .10);
+
+    background: #111827;
+
+    color: white;
+
+}
+
+.stTextArea textarea {
+
+    border-radius: 14px;
+
+    background: #111827;
+
+    color: white;
+
+}
+
+
+/* ==========================================================
+   Sidebar
+========================================================== */
+
+section[data-testid="stSidebar"] {
+
+    background:
+
+        linear-gradient(180deg,
+
+            #08111F,
+
+            #101827);
+
+    border-right:
+
+        1px solid rgba(255, 255, 255, .08);
+
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+
+    color: white;
+
+}
+
+section[data-testid="stSidebar"] p {
+
+    color: #D1D5DB;
+
+}
+
+
+/* ==========================================================
+   Sidebar Metrics
+========================================================== */
+
+[data-testid="stMetric"] {
+
+    background:
+
+        rgba(255, 255, 255, .04);
+
+    border-radius: 18px;
+
+    padding: 14px;
+
+    border: 1px solid rgba(255, 255, 255, .08);
+
+}
+
+
+/* ==========================================================
+   Progress Bar
+========================================================== */
+
+.stProgress {
+
+    height: 14px;
+
+}
+
+.stProgress>div>div {
+
+    background:
+
+        linear-gradient(90deg,
+
+            #06B6D4,
+
+            #2563EB);
+
+}
+
+
+/* ==========================================================
+   Info / Success / Warning
+========================================================== */
+
+.stAlert {
+
+    border-radius: 18px;
+
+    border: none;
+
+}
+
+
+/* ==========================================================
+   Expanders
+========================================================== */
+
+.streamlit-expanderHeader {
+
+    font-weight: 600;
+
+    font-size: 16px;
+
+}
+
+
+/* ==========================================================
+   Divider
+========================================================== */
+
+hr {
+
+    border: none;
+
+    height: 1px;
+
+    background:
+
+        rgba(255, 255, 255, .08);
+
+    margin: 35px 0;
+
+}
+
+/* ==========================================================
+   AI Resume Screening System
+   Ultra Premium Theme
+   Part 1C
+========================================================== */
+
+
+/* ==========================================================
+   Floating Animation
+========================================================== */
+
+@keyframes floating {
+
+    0% {
+
+        transform: translateY(0px);
+
+    }
+
+    50% {
+
+        transform: translateY(-8px);
+
+    }
+
+    100% {
+
+        transform: translateY(0px);
+
+    }
+
+}
+
+.floating {
+
+    animation: floating 4s ease-in-out infinite;
+
+}
+
+
+/* ==========================================================
+   Glow Animation
+========================================================== */
+
+@keyframes glow {
+
+    0% {
+
+        box-shadow:
+            0 0 10px rgba(37, 99, 235, .25);
+
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 35px rgba(37, 99, 235, .55);
+
+    }
+
+    100% {
+
+        box-shadow:
+            0 0 10px rgba(37, 99, 235, .25);
+
+    }
+
+}
+
+.glow {
+
+    animation: glow 3s infinite;
+
+}
+
+
+/* ==========================================================
+   Fade Animation
+========================================================== */
+
+@keyframes fadeUp {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(25px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0px);
+
+    }
+
+}
+
+.fade-up {
+
+    animation: fadeUp .8s ease;
+
+}
+
+
+/* ==========================================================
+   Dashboard Container
+========================================================== */
+
+.dashboard {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 24px;
+
+}
+
+
+/* ==========================================================
+   Chart Card
+========================================================== */
+
+.chart-card {
+
+    background:
+
+        rgba(255, 255, 255, .05);
+
+    backdrop-filter: blur(16px);
+
+    border-radius: 22px;
+
+    padding: 25px;
+
+    border:
+
+        1px solid rgba(255, 255, 255, .08);
+
+    box-shadow:
+
+        0 12px 35px rgba(0, 0, 0, .30);
+
+}
+
+
+/* ==========================================================
+   Tables
+========================================================== */
+
+table {
+
+    border-collapse: collapse;
+
+    width: 100%;
+
+}
+
+th {
+
+    background: #2563EB;
+
+    color: white;
+
+    padding: 12px;
+
+}
+
+td {
+
+    padding: 12px;
+
+    border-bottom:
+
+        1px solid rgba(255, 255, 255, .08);
+
+}
+
+
+/* ==========================================================
+   DataFrame
+========================================================== */
+
+[data-testid="stDataFrame"] {
+
+    border-radius: 18px;
+
+    overflow: hidden;
+
+}
+
+
+/* ==========================================================
+   Tabs
+========================================================== */
+
+button[data-baseweb="tab"] {
+
+    border-radius: 12px;
+
+    font-weight: 600;
+
+}
+
+button[data-baseweb="tab"]:hover {
+
+    background: #2563EB;
+
+    color: white;
+
+}
+
+
+/* ==========================================================
+   Success Badge
+========================================================== */
+
+.badge-success {
+
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    background: #22C55E;
+
+    color: white;
+
+    border-radius: 30px;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================================
+   Warning Badge
+========================================================== */
+
+.badge-warning {
+
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    background: #F59E0B;
+
+    color: white;
+
+    border-radius: 30px;
+
+}
+
+
+/* ==========================================================
+   Danger Badge
+========================================================== */
+
+.badge-danger {
+
+    display: inline-block;
+
+    padding: 8px 16px;
+
+    background: #EF4444;
+
+    color: white;
+
+    border-radius: 30px;
+
+}
+
+
+/* ==========================================================
+   Footer
+========================================================== */
+
+.footer {
+
+    text-align: center;
+
+    padding: 30px;
+
+    color: #9CA3AF;
+
+    font-size: 14px;
+
+}
+
+
+/* ==========================================================
+   Glass Container
+========================================================== */
+
+.glass {
+
+    background:
+
+        rgba(255, 255, 255, .05);
+
+    backdrop-filter: blur(18px);
+
+    border:
+
+        1px solid rgba(255, 255, 255, .08);
+
+    border-radius: 22px;
+
+    padding: 24px;
+
+}
+
+
+/* ==========================================================
+   Card Hover Effect
+========================================================== */
+
+.glass:hover,
+
+.chart-card:hover {
+
+    transform: translateY(-6px);
+
+    transition: .35s;
+
+    box-shadow:
+
+        0 20px 40px rgba(37, 99, 235, .20);
+
+}
+
+
+/* ==========================================================
+   Pulse Effect
+========================================================== */
+
+@keyframes pulse {
+
+    0% {
+
+        transform: scale(1);
+
+    }
+
+    50% {
+
+        transform: scale(1.03);
+
+    }
+
+    100% {
+
+        transform: scale(1);
+
+    }
+
+}
+
+.pulse {
+
+    animation: pulse 2.5s infinite;
+
+}
+
+
+/* ==========================================================
+   Gradient Text
+========================================================== */
+
+.gradient-text {
+
+    background:
+
+        linear-gradient(90deg,
+
+            #60A5FA,
+
+            #06B6D4,
+
+            #2563EB);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+
+    font-weight: 700;
+
+}
+
+
+/* ==========================================================
+   Responsive
+========================================================== */
+
+@media(max-width:992px) {
+
+    h1 {
+
+        font-size: 32px;
+
+    }
+
+    h2 {
+
+        font-size: 24px;
+
+    }
+
+    .hero {
+
+        padding: 30px;
+
+    }
+
+    .metric-card {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+@media(max-width:768px) {
+
+    h1 {
+
+        font-size: 28px;
+
+    }
+
+    h2 {
+
+        font-size: 22px;
+
+    }
+
+    .hero {
+
+        padding: 22px;
+
+    }
+
+    .chart-card {
+
+        padding: 18px;
+
+    }
+
+}
+
+
+/* ==========================================================
+   End of File
+========================================================== */
